@@ -9,10 +9,7 @@
  */
 
 /* ── Shorts shelf (home / subscriptions / trending / explore) ────────────── */
-/*    Old renderer name                                                        */
 ytd-reel-shelf-renderer,
-/*    Current renderer — must narrow with :has() so we don't hide OTHER        */
-/*    rich shelves (e.g. "People also watched", featured channels, etc.)       */
 ytd-rich-shelf-renderer:has(ytm-shorts-lockup-view-model),
 ytd-rich-shelf-renderer:has(ytm-shorts-lockup-view-model-v2),
 ytd-rich-shelf-renderer:has(a[href^="/shorts/"]) {
@@ -50,6 +47,13 @@ ytd-rich-item-renderer:has(ytd-grid-video-renderer[is-short]) {
   display: none !important;
 }
 
+/* ── Shorts in search results — detected by href or SHORTS overlay ───────── */
+ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]),
+ytd-video-renderer:has(a#video-title[href^="/shorts/"]),
+ytd-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]) {
+  display: none !important;
+}
+
 /* ── Left-hand guide (full sidebar) ─────────────────────────────────────── */
 ytd-guide-entry-renderer:has(a[title="Shorts"]),
 ytd-guide-entry-renderer:has(a[href="/shorts"]) {
@@ -59,11 +63,6 @@ ytd-guide-entry-renderer:has(a[href="/shorts"]) {
 /* ── Mini guide (collapsed sidebar icons) ────────────────────────────────── */
 ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
 ytd-mini-guide-entry-renderer:has(a[href="/shorts"]) {
-  display: none !important;
-}
-
-/* ── "Shorts" chip in search filter bar ──────────────────────────────────── */
-yt-chip-cloud-chip-renderer:has([title="Shorts"]) {
   display: none !important;
 }
 
