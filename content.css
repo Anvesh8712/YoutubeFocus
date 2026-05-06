@@ -1,0 +1,82 @@
+/*
+ * YouTube Focus — Remove all Shorts
+ * Selectors verified against live YouTube DOM (May 2026).
+ *
+ * Two layers of defence:
+ *   1. CSS hides elements instantly (no flash).
+ *   2. content.js MutationObserver physically removes them so they
+ *      don't occupy layout space or trigger YouTube's own JS.
+ */
+
+/* ── Shorts shelf (home / subscriptions / trending / explore) ────────────── */
+/*    Old renderer name                                                        */
+ytd-reel-shelf-renderer,
+/*    Current renderer — must narrow with :has() so we don't hide OTHER        */
+/*    rich shelves (e.g. "People also watched", featured channels, etc.)       */
+ytd-rich-shelf-renderer:has(ytm-shorts-lockup-view-model),
+ytd-rich-shelf-renderer:has(ytm-shorts-lockup-view-model-v2),
+ytd-rich-shelf-renderer:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* ── Shelf wrapper one level up ──────────────────────────────────────────── */
+ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer:has(ytm-shorts-lockup-view-model)),
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer:has(ytm-shorts-lockup-view-model-v2)) {
+  display: none !important;
+}
+
+/* ── Shorts lockup view-model components (the actual item cards) ─────────── */
+ytm-shorts-lockup-view-model-v2,
+ytm-shorts-lockup-view-model,
+.shortsLockupViewModelHost {
+  display: none !important;
+}
+
+/* ── Rich-item wrappers that contain a Short ─────────────────────────────── */
+ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model),
+ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model-v2),
+ytd-rich-item-renderer:has(a.reel-item-endpoint),
+ytd-reel-item-renderer {
+  display: none !important;
+}
+
+/* ── Video cards explicitly flagged as Shorts ────────────────────────────── */
+ytd-video-renderer[is-short],
+ytd-grid-video-renderer[is-short],
+ytd-compact-video-renderer[is-short],
+ytd-rich-item-renderer:has(ytd-video-renderer[is-short]),
+ytd-rich-item-renderer:has(ytd-grid-video-renderer[is-short]) {
+  display: none !important;
+}
+
+/* ── Left-hand guide (full sidebar) ─────────────────────────────────────── */
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-guide-entry-renderer:has(a[href="/shorts"]) {
+  display: none !important;
+}
+
+/* ── Mini guide (collapsed sidebar icons) ────────────────────────────────── */
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer:has(a[href="/shorts"]) {
+  display: none !important;
+}
+
+/* ── "Shorts" chip in search filter bar ──────────────────────────────────── */
+yt-chip-cloud-chip-renderer:has([title="Shorts"]) {
+  display: none !important;
+}
+
+/* ── Shorts tab on channel pages ─────────────────────────────────────────── */
+tp-yt-paper-tab:has(a[href*="/shorts"]),
+yt-tab-group-shape:has(a[href*="/shorts"]),
+yt-tab-shape:has(a[href*="/shorts"]) {
+  display: none !important;
+}
+
+/* ── Full-screen Shorts player page ──────────────────────────────────────── */
+/*    content.js redirects away; this hides the flash during redirect.         */
+ytd-shorts,
+ytd-page-manager[page-subtype="shorts"] {
+  display: none !important;
+}
